@@ -7,6 +7,7 @@
   "/AKTUALIZACE.md",
   "/ARCHITEKTURA.md",
   "/CHANGELOG.md",
+  "/Instalovat.bat",
   "/NAVOD.md",
   "/PRAVNI_PODKLADY.md",
   "/README.md",
@@ -21,6 +22,8 @@
   "/desktop/*",
   "/docs/*",
   "/functions/*",
+  "/instalator/*",
+  "/install.sh",
   "/netlify/*",
   "/netlify.toml",
   "/schema.sql",
@@ -46,7 +49,8 @@
   "/src/*",
   "/tests/*",
   "/tools/*",
-  "/version.json"
+  "/version.json",
+  "/vexaronet-lokalni.zip"
  ],
  "exclude": []
 }

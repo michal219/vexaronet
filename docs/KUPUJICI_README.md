@@ -8,7 +8,21 @@ V balíčku je dvojí: hotová aplikace (stačí spustit) a zdrojový kód, ze k
 
 ---
 
-## A) Rychlé spuštění hotové aplikace (bez instalace čehokoli)
+## A) Instalace hotové aplikace (doporučeno)
+
+1. Rozbalte celý balíček (pravé tlačítko → Extrahovat vše). Nespouštějte nic přímo ze zip souboru.
+2. **Windows:** dvakrát klikněte na **`Instalovat.bat`**. **Linux:** v terminálu ve složce balíčku spusťte `sh install.sh`.
+3. Hotovo. Aplikace se nainstaluje jen pro vás (bez administrátorských práv), vytvoří se ikona na ploše a v nabídce Start a aplikace se otevře jako samostatné okno (přes Edge nebo Chrome).
+4. Odinstalace: ve Windows v Nastavení → Aplikace → Vexaronet (nebo `instalator/odinstalovat.ps1`), na Linuxu `sh ~/.local/share/vexaronet/uninstall.sh`. Vaše data zůstanou, dokud je nesmažete (Windows se na to zeptá).
+5. Aktualizace: spusťte instalátor z nového balíčku, data zůstanou.
+
+Windows může při prvním spuštění zobrazit upozornění SmartScreen („Systém Windows ochránil váš počítač“), protože instalátor není podepsaný. Klikněte na „Další informace“ a „Přesto spustit“.
+
+**Důležité:** data nainstalované aplikace jsou oddělená od vašeho běžného prohlížeče. Pokud jste dřív otevírali `Vexaronet.html` přímo, přeneste data přes „Stáhnout zálohu“ a v nainstalované aplikaci „Obnovit ze zálohy“. Zálohu dělejte pravidelně i tak.
+
+*(Instalátor je zatím otestovaný automaticky na Linuxu. Windows část je napsaná podle dokumentace a prošla jen kontrolou syntaxe. Pokud něco nepůjde, napište nám, co se zobrazilo.)*
+
+## A2) Spuštění bez instalace
 
 1. Rozbalte celý balíček (pravé tlačítko → Extrahovat vše). Nespouštějte nic přímo ze zip souboru.
 2. Otevřete složku `lokalni-aplikace`.
@@ -24,7 +38,7 @@ V balíčku je dvojí: hotová aplikace (stačí spustit) a zdrojový kód, ze k
 
 Potřebujete jen **Python 3** (zdarma, https://www.python.org/downloads/). Při instalaci na Windows zaškrtněte „Add python.exe to PATH“.
 
-- **Windows:** dvakrát klikněte na `SPUSTIT.bat`.
+- **Windows:** dvakrát klikněte na `SPUSTIT.bat`. Sestavenou aplikaci pak můžete nainstalovat přes `Instalovat.bat`.
 - **macOS / Linux:** v terminálu ve složce balíčku spusťte `sh spustit.sh`.
 
 Skript sestaví aplikaci do složky `Vexaronet-lokalni` a otevře ji v prohlížeči. Stejnou složku pak můžete zkopírovat, kam chcete, a spouštět dvojklikem na `Vexaronet.html`.

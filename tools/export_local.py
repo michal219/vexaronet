@@ -21,7 +21,16 @@ CO TO JE
 Aplikace pro malé firmy (zákazníci a CRM, obchodní případy, nabídky, zakázky, úkoly, kalendář, faktury, finance,
 zaměstnanci, reporty). Běží jen na tomto počítači. Nepotřebujete web, účet ani internet.
 
-JAK SPUSTIT
+INSTALACE (DOPORUČENO)
+1. Rozbalte celý ZIP (ne jen jeden soubor) třeba do Dokumentů.
+2. Windows: dvakrát klikněte na "Instalovat.bat". Linux: v terminálu spusťte "sh install.sh".
+3. Aplikace se nainstaluje jen pro vás (bez administrátorských práv), vytvoří se ikona na ploše a v nabídce Start
+   a otevře se jako samostatné okno. Odinstalovat ji lze v nastavení Windows v "Aplikace" (nebo spuštěním uninstall.sh).
+   Data zůstávají v počítači i po odinstalování, dokud je sami nesmažete.
+4. Pozor: data z aplikace otevřené dřív přímo ze souboru Vexaronet.html se do nainstalované verze nepřenesou sama.
+   Přeneste je přes "Stáhnout zálohu" a "Obnovit ze zálohy".
+
+JAK SPUSTIT BEZ INSTALACE
 1. Rozbalte celou složku "Vexaronet" (ne jen jeden soubor) třeba na plochu nebo do Dokumentů.
 2. Dvakrát klikněte na soubor "Vexaronet.html". Otevře se v prohlížeči (doporučeno Chrome nebo Edge).
 3. Při prvním spuštění je aplikace prázdná. Začněte přidáním zákazníků. U faktur nejdřív vyplňte "Fakturační údaje".
@@ -46,6 +55,7 @@ OMEZENÍ (PROSÍM PŘEČTĚTE)
 LICENCE
 Software smíte používat ve své firmě a upravovat pro vlastní potřebu. Nesmíte ho prodávat, pronajímat ani dál šířit. Celé znění je v souboru LICENCE.txt.
 """
+INST = ['Instalovat.bat', 'install.sh'] + ['instalator/' + f for f in sorted(os.listdir(ROOT + '/instalator'))]
 OUT = ROOT + '/vexaronet-lokalni.zip'
 with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
     z.writestr('Vexaronet/Vexaronet.html', html)
@@ -55,6 +65,9 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
             rel = os.path.relpath(full, R)
             if 'og-image' in f: continue
             z.write(full, 'Vexaronet/' + rel)
+    for rel in INST:
+        data = open(os.path.join(ROOT, rel), 'rb').read().replace(b'__VERZE__', ver.encode())
+        z.writestr(rel, data)
     z.writestr('Vexaronet/PRECTI-MNE.txt', README)
     z.writestr('Vexaronet/LICENCE.txt', open(ROOT + '/docs/LICENCE.txt', encoding='utf-8').read())
 shutil.rmtree(T, ignore_errors=True)
